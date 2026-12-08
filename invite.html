@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Focus Arena invite</title>
+<style>
+body{font-family:sans-serif;background:linear-gradient(165deg,#FDE6E6,#E9D5FF,#C7F9E6);min-height:100vh;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#3B1F5C;padding:24px;}
+a{display:inline-block;margin-top:16px;padding:14px 22px;border-radius:999px;background:#7C3AED;color:#fff;text-decoration:none;font-weight:700;}
+</style>
+</head>
+<body>
+<div>
+<h2>Lock in with a friend</h2>
+<p>Open this invite in Focus Arena.</p>
+<a id="open" href="#">Open Focus Arena</a>
+<p style="font-size:13px;opacity:.8">Don't have it yet? Install Focus Arena from the Play Store first, then tap the button again.</p>
+</div>
+<script>
+var id = new URLSearchParams(location.search).get('id') || '';
+var link = 'focusarena://invite/' + encodeURIComponent(id);
+document.getElementById('open').href = link;
+setTimeout(function(){ location.href = link; }, 300);
+</script>
+</body>
+</html>
